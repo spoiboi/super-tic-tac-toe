@@ -53,25 +53,26 @@ class TTT():
 
   """Creates a copy of the current state and applies a move given row and col indices. Returns this mutated copy (of type TTT). 
   If asked to make an illegal move (overwriting a nonblank position), it returns the original state object with no changes."""
-  def apply_next_move(self, row, col):
+  def apply_next_move(self, row, col, symbol=Space.BLANK):
+      if symbol == Space.BLANK:
+        symbol_to_play = Space.X if (self.last_move!=Space.X) else Space.O
+      else:
+        symbol_to_play = symbol
       successor = copy.deepcopy(self)
       # Check for overwriting a nonblank space
       if successor.board[row][col] != Space.BLANK:
+        print("You can't play here, nonbank space")
         return self
       if successor.can_still_play:
-        if successor.last_move == None or successor.last_move == Space.O:
-          successor.board[row][col] = Space.X
-          successor.last_move = Space.X
-        else:
-          successor.board[row][col] = Space.O
-          successor.last_move = Space.O
+        successor.board[row][col] = symbol_to_play
+        successor.last_move = symbol_to_play
         if successor.__check_if_full():
           successor.can_still_play = False
         over, winner = successor.__check_if_won()
         if over:
           successor.can_still_play = False
           successor.winner = winner
-          
+        
       return successor
 
   """Returns a list of tuples. Each tuple is (int, int) corresponding to the row, col of a blank space"""
