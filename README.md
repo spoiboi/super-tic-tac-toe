@@ -1,6 +1,6 @@
 # Super Tic Tac Toe - Find the best move
 CSCE 476 Final Project | Applying Adversrial Minimax (with alpha/beta pruning) 
-By: Noah Bearden, Owen Addision, Zoe Kerchal
+By: Noah Bearden, Owen Addision, Zoe Kerchal, Kane Maly
 
 ## Implementation Detail
 ttt.py -> contains the class TTT which models a state of standard tic tac toe. 

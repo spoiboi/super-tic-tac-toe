@@ -1,4 +1,5 @@
-from ttt import TTT, Space
+from ttt import TTT
+from space import Space
 import copy
 
 # Recall this class models a specific state! That means we do not mutate the state when a move is taken.
@@ -101,7 +102,12 @@ class SuperTTT():
     
     def all_legal_moves(self):
         if self.next_local_game is None:
-            return list(self.empty_spaces)
+            valid_spaces = []
+            for space in self.empty_spaces:
+                g_row, g_col, l_row, l_col = space
+                if self.board[g_row][g_col].can_still_play:
+                    valid_spaces.append(space)
+            return valid_spaces
         
         g_row, g_col = self.next_local_game
         current_board = self.board[g_row][g_col]

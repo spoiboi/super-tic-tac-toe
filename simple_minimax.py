@@ -1,4 +1,5 @@
-from ttt import TTT, Space
+from ttt import TTT
+from space import Space
 
 
 

@@ -1,10 +1,6 @@
 from enum import Enum
+from space import Space
 import copy
-
-class Space(Enum):
-  BLANK = 0
-  X = 1
-  O = 2
 
 """ A class modelling a state of a game of standardtic tac toe. Contains methods that describe information about
 the state of the game.
