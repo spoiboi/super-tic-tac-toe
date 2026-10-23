@@ -79,6 +79,8 @@ class SuperTTT():
                 return self
             successor.board[g_row][g_col] = successor.board[g_row][g_col].apply_next_move(l_row, l_col, symbol_to_play)
             successor.empty_spaces.remove((g_row, g_col, l_row, l_col))
+            if not successor.board[g_row][g_col].can_still_play:
+                successor.empty_spaces = {s for s in successor.empty_spaces if not (s[0] == g_row and s[1] == g_col)}
             successor.last_move = symbol_to_play
             successor.next_local_game = (l_row, l_col) if successor.board[l_row][l_col].can_still_play else None         
         else:
@@ -88,6 +90,8 @@ class SuperTTT():
             target_g_row, target_g_col = successor.next_local_game
             successor.board[successor.next_local_game[0]][successor.next_local_game[1]] = successor.board[successor.next_local_game[0]][successor.next_local_game[1]].apply_next_move(l_row, l_col, symbol_to_play)
             successor.empty_spaces.remove((target_g_row, target_g_col, l_row, l_col))
+            if not successor.board[target_g_row][target_g_col].can_still_play:
+                successor.empty_spaces = {s for s in successor.empty_spaces if not (s[0] == target_g_row and s[1] == target_g_col)}
             successor.last_move = symbol_to_play
             successor.next_local_game = (l_row, l_col) if successor.board[l_row][l_col].can_still_play else None
         
@@ -102,12 +106,7 @@ class SuperTTT():
     
     def all_legal_moves(self):
         if self.next_local_game is None:
-            valid_spaces = []
-            for space in self.empty_spaces:
-                g_row, g_col, l_row, l_col = space
-                if self.board[g_row][g_col].can_still_play:
-                    valid_spaces.append(space)
-            return valid_spaces
+            return list(self.empty_spaces)
         
         g_row, g_col = self.next_local_game
         current_board = self.board[g_row][g_col]
