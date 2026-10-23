@@ -2,11 +2,12 @@ import random
 from space import Space
 import simple_minimax
 from superttt import SuperTTT
+from agents.agent import Agent
 
 # Plays the best move it can in its assigned local game, no other reasoning
 # Otherwise, picks random game and plays as best it can
-# Makes decision using simple minimax
-class GreedyAgent(): 
+# Makes decision using simple minimax. Maybe replace with something more performant?
+class GreedyAgent(Agent): 
 
     def get_move(self, state:SuperTTT, symbol:Space):
         g_row, g_col = 0, 0

@@ -1,6 +1,7 @@
 import random
+from agents.agent import Agent
 
-class RandomAgent():
+class RandomAgent(Agent):
 
     def get_move(self, state, symbol):
         symbol 
