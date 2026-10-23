@@ -84,7 +84,7 @@ class SuperTTT():
             successor.last_move = symbol_to_play
             successor.next_local_game = (l_row, l_col) if successor.board[l_row][l_col].can_still_play else None         
         else:
-            if (successor.board[successor.next_local_game[0]][successor.next_local_game[1]].board)[l_row][l_col] != Space.BLANK:
+            if successor.board[successor.next_local_game[0]][successor.next_local_game[1]].board[l_row][l_col] != Space.BLANK:
                 print("You can't move in this space on the local board (nonblank)")
                 return self
             target_g_row, target_g_col = successor.next_local_game

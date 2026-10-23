@@ -14,9 +14,11 @@ def winner_to_utility(space):
 
   
 
-def MINIMAX_DECISION(game: TTT):
-  value, move = MAX_VALUE(game, True)
+def MINIMAX_DECISION(game: TTT, player = Space.X):
+
+  value, move = MAX_VALUE(game, True) if player==Space.X else MIN_VALUE(game, True)
   return move, value
+
 # WTF is doReturnAction? Optionally pass it to allow MAX_VALUE to return max value AND the specific move you should make. 
 # It's optional because on recursive calls, we don't care about the action. 
 # It's only on MAX_VALUE() because we will only ever call MINIMAX_DECISION() to make a decision for the max player 
@@ -28,7 +30,7 @@ def MAX_VALUE(game: TTT, doReturnAction=False):
   move_to_return = None
   for move in possible_moves:
     value_before = value
-    successor_state = game.apply_next_move(move[0], move[1])
+    successor_state = game.apply_next_move(move[0], move[1], Space.X)
     if winner_to_utility(successor_state.winner) == 0:
       value = max(value, MIN_VALUE(successor_state))
     else:
@@ -48,7 +50,7 @@ def MIN_VALUE(game: TTT, doReturnAction=False):
   possible_moves=game.all_legal_moves()
   for move in possible_moves:
     value_before = value
-    successor_state = game.apply_next_move(move[0], move[1])
+    successor_state = game.apply_next_move(move[0], move[1], Space.O)
     if winner_to_utility(successor_state.winner) == 0:
       value = min(value, MAX_VALUE(successor_state))
     else:
@@ -67,3 +69,4 @@ if __name__ == "__main__":
   sample_game = sample_game.apply_next_move(1,0)
   move, value = MINIMAX_DECISION(sample_game)
   print(f'Ideal Next Move for X: {move} Utility: {value}')
+

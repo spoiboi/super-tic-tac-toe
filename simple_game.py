@@ -1,6 +1,7 @@
 from superttt import SuperTTT
 from space import Space
 from agents.random_agent import RandomAgent
+from agents.greedy_agent import GreedyAgent
 
 def print_board(game):
     char_map = {Space.BLANK: ".", Space.X: "X", Space.O: "O"}
@@ -20,8 +21,8 @@ def print_board(game):
 
 if __name__ == "__main__":
     game = SuperTTT()
-    AGENT_MAP = {"1": RandomAgent}
-    print("Agent Types, Type Number associated with Agent: 1 - Random Agent")
+    AGENT_MAP = {"1": RandomAgent, "2": GreedyAgent}
+    print("Agent Types, Type Number associated with Agent: 1 - Random Agent 2 - Greedy Agent")
     p1_agent_type = input("Choose Player 1 Agent: ")
     player_1 = AGENT_MAP.get(p1_agent_type)()
     p2_agent_type = input("Choose Player 2 Agent: ")
@@ -30,9 +31,9 @@ if __name__ == "__main__":
 
     while game.can_still_play:
         if player_1_turn:
-            g_row, g_col, l_row, l_col = player_1.get_move(game)
+            g_row, g_col, l_row, l_col = player_1.get_move(game, Space.X)
         else:
-            g_row, g_col, l_row, l_col = player_2.get_move(game)
+            g_row, g_col, l_row, l_col = player_2.get_move(game, Space.O)
         
         game = game.apply_next_move(l_row, l_col, g_row, g_col, Space.X if player_1_turn else Space.O)
         player_1_turn = not player_1_turn
