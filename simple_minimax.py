@@ -39,17 +39,23 @@ def MAX_VALUE(game: TTT, doReturnAction=False):
   return value
 
 
-def MIN_VALUE(game: TTT):
+def MIN_VALUE(game: TTT, doReturnAction=False):
   if not game.can_still_play:
     return winner_to_utility(game.winner)
+  move_to_return = None
   value = 9999
   possible_moves=game.all_legal_moves()
   for move in possible_moves:
+    value_before = value
     successor_state = game.apply_next_move(move[0], move[1])
     if winner_to_utility(successor_state.winner) == 0:
       value = min(value, MAX_VALUE(successor_state))
     else:
       value = min(value, winner_to_utility(successor_state.winner))
+    if doReturnAction and value_before != value:
+      move_to_return = move
+  if doReturnAction:
+    return value, move_to_return
   return value
 
 
