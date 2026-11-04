@@ -1,6 +1,18 @@
 from space import Space
 from superttt import SuperTTT
 
+POSSIBLE_WINS = (
+  ((0, 0), (0, 1), (0, 2)),
+  ((1, 0), (1, 1), (1, 2)),
+  ((2, 0), (2, 1), (2, 2)),
+  ((0, 0), (1, 0), (2, 0)),
+  ((0, 1), (1, 1), (2, 1)),
+  ((0, 2), (1, 2), (2, 2)),
+  ((0, 0), (1, 1), (2, 2)),
+  ((0, 2), (1, 1), (2, 0)),
+)
+
+
 def winner_to_utility(space):
   if space == Space.X:
     return 10
@@ -78,4 +90,18 @@ def heuristic_evaluation(game: SuperTTT):
         elif local_game.winner == Space.O:
           score -= 5
 
+  for win in POSSIBLE_WINS:
+    winners = [game.board[row][col].winner for row, col in win]
+    x_wins = winners.count(Space.X)
+    o_wins = winners.count(Space.O)
+    open_games = sum(game.board[row][col].can_still_play for row, col in win)
+
+    if x_wins == 2 and open_games == 1:
+      score += 30
+    if o_wins == 2 and open_games == 1:
+      score -= 30
+    if o_wins == 2 and x_wins == 1:
+      score += 20
+    if x_wins == 2 and o_wins == 1:
+      score -= 20
   return score
