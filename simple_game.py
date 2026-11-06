@@ -4,6 +4,7 @@ from space import Space
 from agents.random_agent import RandomAgent
 from agents.greedy_agent import GreedyAgent
 from agents.minimax_agent import MinimaxAgent
+from agents.alpha_beta_agent import AlphaBetaAgent
 
 def print_board(game):
     char_map = {Space.BLANK: ".", Space.X: "X", Space.O: "O"}
@@ -60,8 +61,8 @@ def play_game(player_1, player_2, move_log=None):
 
 if __name__ == "__main__":
     game = SuperTTT()
-    AGENT_MAP = {"1": RandomAgent, "2": GreedyAgent, "3": MinimaxAgent}
-    print("Agent Types, Type Number associated with Agent: 1 - Random Agent 2 - Greedy Agent 3 - Minimax Agent")
+    AGENT_MAP = {"1": RandomAgent, "2": GreedyAgent, "3": MinimaxAgent, "4": AlphaBetaAgent}
+    print("Agent Types, Type Number associated with Agent: 1 - Random Agent 2 - Greedy Agent 3 - Minimax Agent 4 - Alpha-Beta Agent")
     p1_agent_type = input("Choose Player 1 Agent: ")
     player_1 = AGENT_MAP.get(p1_agent_type)()
     p2_agent_type = input("Choose Player 2 Agent: ")

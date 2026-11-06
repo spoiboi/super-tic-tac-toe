@@ -1,0 +1,34 @@
+First move: MinimaxAgent
+Winner: Tie
+Total games: 3
+Agent 1 wins: 0
+Agent 2 wins: 0
+Ties: 3
+
+First move: AlphaBetaAgent
+Winner: Tie
+Total games: 3
+Agent 1 wins: 0
+Agent 2 wins: 0
+Ties: 3
+
+Final results:
+Winner: Tie
+Total games: 6
+Agent 1 wins: 0
+Agent 2 wins: 0
+Ties: 6
+
+Search stats:
+Agent 1 (MinimaxAgent, depth: 3)
+  Avg nodes/move: 644.9
+  Avg time/move: 0.089491 s
+  Total nodes: 121887
+  Total time: 16.914 s
+Agent 2 (AlphaBetaAgent, depth: 3)
+  Avg nodes/move: 129.3
+  Avg time/move: 0.017027 s
+  Total nodes: 24438
+  Total time: 3.218 s
+Avg game length: 63.0 moves
+
