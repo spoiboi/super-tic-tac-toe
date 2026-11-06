@@ -23,6 +23,7 @@ def count_wins(preface, p1wins, p2wins, p1depth, p2depth, draws, order, title, f
     elif order != -1:
       g.write("First move: " + preface[order] + "\n")
     g.write("Winner: " + winner + "\n")
+    g.write("Total games: " + str(draws + p1wins + p2wins) + "\n")
     g.write("Agent 1 wins: " + str(p1wins) + "\n")
     g.write("Agent 2 wins: " + str(p2wins) + "\n")
     g.write("Ties: " + str(draws) + "\n\n")

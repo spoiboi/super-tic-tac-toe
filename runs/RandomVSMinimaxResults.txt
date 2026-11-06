@@ -16,3 +16,78 @@ Agent 1 wins: 3
 Agent 2 wins: 39
 Ties: 8
 
+First move: RandomAgent
+Winner: MinimaxAgent
+Agent 1 wins: 0
+Agent 2 wins: 5
+Ties: 0
+
+First move: MinimaxAgent
+Winner: MinimaxAgent
+Agent 1 wins: 0
+Agent 2 wins: 5
+Ties: 0
+
+Final results:
+Winner: MinimaxAgent
+Agent 1 wins: 0
+Agent 2 wins: 10
+Ties: 0
+
+First move: RandomAgent
+Winner: MinimaxAgent
+Agent 1 wins: 2
+Agent 2 wins: 22
+Ties: 6
+
+First move: MinimaxAgent
+Winner: MinimaxAgent
+Agent 1 wins: 2
+Agent 2 wins: 26
+Ties: 2
+
+Final results:
+Winner: MinimaxAgent
+Agent 1 wins: 4
+Agent 2 wins: 48
+Ties: 8
+
+First move: RandomAgent
+Winner: MinimaxAgent
+Agent 1 wins: 0
+Agent 2 wins: 15
+Ties: 0
+
+First move: MinimaxAgent
+Winner: MinimaxAgent
+Agent 1 wins: 0
+Agent 2 wins: 15
+Ties: 0
+
+Final results:
+Winner: MinimaxAgent
+Agent 1 wins: 0
+Agent 2 wins: 30
+Ties: 0
+
+First move: RandomAgent
+Winner: MinimaxAgent
+Total games: 2
+Agent 1 wins: 0
+Agent 2 wins: 1
+Ties: 1
+
+First move: MinimaxAgent
+Winner: MinimaxAgent
+Total games: 2
+Agent 1 wins: 0
+Agent 2 wins: 2
+Ties: 0
+
+Final results:
+Winner: MinimaxAgent
+Total games: 4
+Agent 1 wins: 0
+Agent 2 wins: 3
+Ties: 1
+

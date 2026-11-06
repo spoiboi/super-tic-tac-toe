@@ -13,12 +13,16 @@ POSSIBLE_WINS = (
 )
 
 
+# Utility of a finished game. Must be larger than any score heuristic_evaluation() can create
+# so a real win always beats a good-looking position.
+WIN_UTILITY = 100_000
+
 def winner_to_utility(space):
   if space == Space.X:
-    return 10
+    return WIN_UTILITY
   elif space == Space.O:
-    return -10
-  else: 
+    return -WIN_UTILITY
+  else:
     return 0
 
 
@@ -35,7 +39,7 @@ def MAX_VALUE(game: SuperTTT, doReturnAction=False, max_depth=3):
   if max_depth <= 0:
     return heuristic_evaluation(game)
   
-  value = -9999
+  value = float('-inf')
   possible_moves = game.all_legal_moves()
   move_to_return = None
   for move in possible_moves:
@@ -59,7 +63,7 @@ def MIN_VALUE(game: SuperTTT, doReturnAction=False, max_depth=3):
   if max_depth <= 0:
     return heuristic_evaluation(game)
 
-  value = 9999
+  value = float('inf')
   possible_moves = game.all_legal_moves()
   move_to_return = None
   for move in possible_moves:
