@@ -48,6 +48,5 @@ if __name__ == "__main__":
     player_1 = AGENT_MAP.get(p1_agent_type)()
     p2_agent_type = input("Choose Player 2 Agent: ")
     player_2 = AGENT_MAP.get(p2_agent_type)()
-    player_1_turn = True
 
     play_game(player_1, player_2)
