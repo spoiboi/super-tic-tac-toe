@@ -91,3 +91,24 @@ Agent 1 wins: 0
 Agent 2 wins: 3
 Ties: 1
 
+First move: RandomAgent
+Winner: MinimaxAgent
+Total games: 1
+Agent 1 wins: 0
+Agent 2 wins: 1
+Ties: 0
+
+First move: MinimaxAgent
+Winner: MinimaxAgent
+Total games: 1
+Agent 1 wins: 0
+Agent 2 wins: 1
+Ties: 0
+
+Final results:
+Winner: MinimaxAgent
+Total games: 2
+Agent 1 wins: 0
+Agent 2 wins: 2
+Ties: 0
+

@@ -12,7 +12,7 @@ class GreedyAgent(Agent):
     def get_move(self, state:SuperTTT, symbol:Space):
         g_row, g_col = 0, 0
         if state.next_local_game is None:
-            #random game if given a choice
+            # random game if given a choice
             while(True):
                 g_row = random.randint(0,2)
                 g_col = random.randint(0,2)
@@ -21,7 +21,10 @@ class GreedyAgent(Agent):
         else:
             g_row = state.next_local_game[0]
             g_col = state.next_local_game[1]
-        move, _ = simple_minimax.MINIMAX_DECISION(state.board[g_row][g_col], symbol)
+        move, value, nodes = simple_minimax.MINIMAX_DECISION(state.board[g_row][g_col], symbol)
+        # Minimax value of the LOCAL board only (not global game)
+        self.last_move_value = value
+        self.last_nodes_explored = nodes
         l_row = move[0]
         l_col = move[1]
         return g_row, g_col, l_row, l_col

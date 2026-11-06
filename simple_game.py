@@ -1,3 +1,4 @@
+import time
 from superttt import SuperTTT
 from space import Space
 from agents.random_agent import RandomAgent
@@ -20,18 +21,35 @@ def print_board(game):
             print("-" * 21)
       
 
-def play_game(player_1, player_2):
+"""One game: player_1 is X and moves first. Returns 1 if X wins, 2 if O wins, 0 for a tie.
+move_log -> if given, one dict per move is appended to it with the per-move statistics: move, its value, 
+nodes explored, and time taken."""
+def play_game(player_1, player_2, move_log=None):
     game = SuperTTT()
     player_1_turn = True
+    move_number = 1
     while game.can_still_play:
-            if player_1_turn:
-                g_row, g_col, l_row, l_col = player_1.get_move(game, Space.X)
-            else:
-                g_row, g_col, l_row, l_col = player_2.get_move(game, Space.O)
-    
-            
-            game = game.apply_next_move(l_row, l_col, g_row, g_col, Space.X if player_1_turn else Space.O)
+            current_player = player_1 if player_1_turn else player_2
+            symbol = Space.X if player_1_turn else Space.O
+
+            start_time = time.perf_counter()
+            g_row, g_col, l_row, l_col = current_player.get_move(game, symbol)
+            move_time = time.perf_counter() - start_time
+
+            if move_log is not None:
+                move_log.append({
+                    "move_number": move_number,
+                    "player": symbol.name,
+                    "agent": type(current_player).__name__,
+                    "move": (g_row, g_col, l_row, l_col),
+                    "value": current_player.last_move_value,
+                    "nodes_explored": current_player.last_nodes_explored,
+                    "time_seconds": move_time,
+                })
+
+            game = game.apply_next_move(l_row, l_col, g_row, g_col, symbol)
             player_1_turn = not player_1_turn
+            move_number += 1
         
     print_board(game)
     winner = 1 if game.winner == Space.X else 2 if game.winner == Space.O else 0
