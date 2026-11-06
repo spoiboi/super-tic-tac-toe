@@ -1,8 +1,8 @@
-from agents.minimax_agent import MinimaxAgent
 from superttt import SuperTTT
 from space import Space
 from agents.random_agent import RandomAgent
 from agents.greedy_agent import GreedyAgent
+from agents.minimax_agent import MinimaxAgent
 
 def print_board(game):
     char_map = {Space.BLANK: ".", Space.X: "X", Space.O: "O"}
@@ -20,6 +20,26 @@ def print_board(game):
             print("-" * 21)
       
 
+def play_game(player_1, player_2):
+    game = SuperTTT()
+    player_1_turn = True
+    while game.can_still_play:
+            if player_1_turn:
+                g_row, g_col, l_row, l_col = player_1.get_move(game, Space.X)
+            else:
+                g_row, g_col, l_row, l_col = player_2.get_move(game, Space.O)
+    
+            
+            game = game.apply_next_move(l_row, l_col, g_row, g_col, Space.X if player_1_turn else Space.O)
+            player_1_turn = not player_1_turn
+        
+    print_board(game)
+    winner = 1 if game.winner == Space.X else 2 if game.winner == Space.O else 0
+    print(f"Winner: p{winner}" if winner != 0 else "Winner: Tie")
+    return winner
+
+
+
 if __name__ == "__main__":
     game = SuperTTT()
     AGENT_MAP = {"1": RandomAgent, "2": GreedyAgent, "3": MinimaxAgent}
@@ -30,16 +50,4 @@ if __name__ == "__main__":
     player_2 = AGENT_MAP.get(p2_agent_type)()
     player_1_turn = True
 
-    while game.can_still_play:
-        if player_1_turn:
-            g_row, g_col, l_row, l_col = player_1.get_move(game, Space.X)
-        else:
-            g_row, g_col, l_row, l_col = player_2.get_move(game, Space.O)
-        
-        game = game.apply_next_move(l_row, l_col, g_row, g_col, Space.X if player_1_turn else Space.O)
-        player_1_turn = not player_1_turn
-    
-    print_board(game)
-    winner = "p1" if game.winner == Space.X else "p2" if game.winner == Space.O else None
-    print(f"Winner: {winner}")
-    
+    play_game(player_1, player_2)
