@@ -100,7 +100,7 @@ def run_test(agent1, agent2, trial_count):
   ]
 
   results = []
-  with ProcessPoolExecutor(max_workers=14) as executor:
+  with ProcessPoolExecutor(max_workers=10) as executor:
     results = list(executor.map(game_run, jobs))
   for order, p1wins, p2wins, draws in results:
     if order == 0:
