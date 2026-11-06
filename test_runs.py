@@ -29,15 +29,33 @@ def count_wins(preface, p1wins, p2wins, p1depth, p2depth, draws, order, title, f
     g.write("Ties: " + str(draws) + "\n\n")
 
 
+"""Each agent's stats across all games: depth, average and total nodes explored,
+average and total time per move. Also writes the average game length (used for H8 and H9)"""
+def write_search_stats(preface, depths, total_nodes, total_time, total_moves, game_count, title):
+  with open(f"runs\\{title}Results.txt", "a") as g:
+    g.write("Search stats:\n")
+    for i in range(2):
+      depth = str(depths[i]) if depths[i] is not None else "n/a"
+      moves = max(total_moves[i], 1)
+      g.write(f"Agent {i + 1} ({preface[i]}, depth: {depth})\n")
+      g.write(f"  Avg nodes/move: {total_nodes[i] / moves:.1f}\n")
+      g.write(f"  Avg time/move: {total_time[i] / moves:.6f} s\n")
+      g.write(f"  Total nodes: {total_nodes[i]}\n")
+      g.write(f"  Total time: {total_time[i]:.3f} s\n")
+    avg_game_length = sum(total_moves) / game_count if game_count > 0 else 0
+    g.write(f"Avg game length: {avg_game_length:.1f} moves\n\n")
+
+
 
 def one_run(agent1, agent2, run_inputs, round, order):
   p1wins = 0
   p2wins = 0
   rounddraws = 0
+  move_log = []
   if order == 0:
-    winner = play_game(agent1, agent2)
+    winner = play_game(agent1, agent2, move_log)
   else:
-    winner = play_game(agent2, agent1)
+    winner = play_game(agent2, agent1, move_log)
  
   winner_log = int(winner)
   if order == 0:
@@ -54,7 +72,7 @@ def one_run(agent1, agent2, run_inputs, round, order):
       p1wins += 1
     elif(winner_log == 0):
       rounddraws += 1
-  return p1wins, p2wins, rounddraws
+  return p1wins, p2wins, rounddraws, move_log
 
 
 
@@ -64,15 +82,12 @@ def game_run(job):
   p2wins = 0
   draws = 0
   run_inputs = test_inputs[order]
-  p1wins, p2wins, draws = one_run(agent1, agent2, run_inputs, trial, order)
+  p1wins, p2wins, draws, move_log = one_run(agent1, agent2, run_inputs, trial, order)
 
-  return order, p1wins, p2wins, draws
+  return order, p1wins, p2wins, draws, move_log
 
 
 def run_test(agent1, agent2, trial_count):
-  p1depth = 0
-  p2depth = 0
-
   round1p1wins = 0
   round1p2wins = 0
   round1draws = 0
@@ -100,10 +115,23 @@ def run_test(agent1, agent2, trial_count):
     for final_value in range(2)
   ]
 
+  # Search stats per agent. Index 0 is agent 1, index 1 is agent 2
+  p1depth = getattr(the_agent1, "depth", None) # only search agents with a depth limit have this
+  p2depth = getattr(the_agent2, "depth", None)
+  total_nodes = [0, 0]
+  total_time = [0.0, 0.0]
+  total_moves = [0, 0]
+
   results = []
   with ProcessPoolExecutor(max_workers=10) as executor:
     results = list(executor.map(game_run, jobs))
-  for order, p1wins, p2wins, draws in results:
+  for order, p1wins, p2wins, draws, move_log in results:
+    for move in move_log:
+      agent_index = 0 if (move["player"] == "X") == (order == 0) else 1
+      total_nodes[agent_index] += move["nodes_explored"]
+      total_time[agent_index] += move["time_seconds"]
+      total_moves[agent_index] += 1
+
     if order == 0:
       round1p1wins += p1wins
       round1p2wins += p2wins
@@ -120,6 +148,7 @@ def run_test(agent1, agent2, trial_count):
   count_wins([AGENT_MAP[agent1], AGENT_MAP[agent2]], round1p1wins, round1p2wins, p1depth, p2depth, round1draws, 0, round_name)
   count_wins([AGENT_MAP[agent1], AGENT_MAP[agent2]], round2p1wins, round2p2wins, p1depth, p2depth, round2draws, 1, round_name)
   count_wins([AGENT_MAP[agent1], AGENT_MAP[agent2]], total1wins, total2wins, p1depth, p2depth, totaldraws, -1, round_name, True)
+  write_search_stats([AGENT_MAP[agent1], AGENT_MAP[agent2]], [p1depth, p2depth], total_nodes, total_time, total_moves, len(results), round_name)
 
 
 """To run, state the first agent the second agent, and the number of trials to run"""
