@@ -1,0 +1,17 @@
+run_id,game_id,trial,agent1,agent2,agent1_depth,agent2_depth,x_agent,o_agent,winner,winner_agent,total_moves,opening_moves
+2026-11-06 18:36:31,1,1,MinimaxAgent,AlphaBetaAgent,3,3,MinimaxAgent,AlphaBetaAgent,Tie,Tie,60,1110 1011
+2026-11-06 18:36:31,2,1,MinimaxAgent,AlphaBetaAgent,3,3,AlphaBetaAgent,MinimaxAgent,Tie,Tie,60,1110 1011
+2026-11-06 18:36:31,3,2,MinimaxAgent,AlphaBetaAgent,3,3,MinimaxAgent,AlphaBetaAgent,agent1,MinimaxAgent,61,1221 2100
+2026-11-06 18:36:31,4,2,MinimaxAgent,AlphaBetaAgent,3,3,AlphaBetaAgent,MinimaxAgent,agent2,AlphaBetaAgent,61,1221 2100
+2026-11-06 18:36:31,5,3,MinimaxAgent,AlphaBetaAgent,3,3,MinimaxAgent,AlphaBetaAgent,agent2,AlphaBetaAgent,52,0210 1001
+2026-11-06 18:36:31,6,3,MinimaxAgent,AlphaBetaAgent,3,3,AlphaBetaAgent,MinimaxAgent,agent1,MinimaxAgent,52,0210 1001
+2026-11-06 18:36:31,7,4,MinimaxAgent,AlphaBetaAgent,3,3,MinimaxAgent,AlphaBetaAgent,agent1,MinimaxAgent,57,2222 2221
+2026-11-06 18:36:31,8,4,MinimaxAgent,AlphaBetaAgent,3,3,AlphaBetaAgent,MinimaxAgent,agent2,AlphaBetaAgent,57,2222 2221
+2026-11-06 18:36:31,9,5,MinimaxAgent,AlphaBetaAgent,3,3,MinimaxAgent,AlphaBetaAgent,agent1,MinimaxAgent,63,2021 2100
+2026-11-06 18:36:31,10,5,MinimaxAgent,AlphaBetaAgent,3,3,AlphaBetaAgent,MinimaxAgent,agent2,AlphaBetaAgent,63,2021 2100
+2026-11-06 18:36:31,11,6,MinimaxAgent,AlphaBetaAgent,3,3,MinimaxAgent,AlphaBetaAgent,Tie,Tie,65,1000 0021
+2026-11-06 18:36:31,12,6,MinimaxAgent,AlphaBetaAgent,3,3,AlphaBetaAgent,MinimaxAgent,Tie,Tie,65,1000 0021
+2026-11-06 18:36:31,13,7,MinimaxAgent,AlphaBetaAgent,3,3,MinimaxAgent,AlphaBetaAgent,Tie,Tie,66,0201 0110
+2026-11-06 18:36:31,14,7,MinimaxAgent,AlphaBetaAgent,3,3,AlphaBetaAgent,MinimaxAgent,Tie,Tie,66,0201 0110
+2026-11-06 18:36:31,15,8,MinimaxAgent,AlphaBetaAgent,3,3,MinimaxAgent,AlphaBetaAgent,Tie,Tie,62,2122 2220
+2026-11-06 18:36:31,16,8,MinimaxAgent,AlphaBetaAgent,3,3,AlphaBetaAgent,MinimaxAgent,Tie,Tie,62,2122 2220

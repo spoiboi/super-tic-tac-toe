@@ -1,4 +1,5 @@
 import time
+import random
 from superttt import SuperTTT
 from space import Space
 from agents.random_agent import RandomAgent
@@ -23,13 +24,43 @@ def print_board(game):
             print("-" * 21)
       
 
-"""One game: player_1 is X and moves first. Returns 1 if X wins, 2 if O wins, 0 for a tie.
-move_log -> if given, one dict per move is appended to it with the per-move statistics: move, its value, 
-nodes explored, and time taken."""
-def play_game(player_1, player_2, move_log=None):
+"""Returns a list of random legal moves played from an empty board (alternating X and O)"""
+def random_opening(num_moves):
+    game = SuperTTT()
+    moves = []
+    symbol = Space.X
+    while len(moves) < num_moves and game.can_still_play:
+        g_row, g_col, l_row, l_col = random.choice(game.all_legal_moves())
+        moves.append((g_row, g_col, l_row, l_col))
+        game = game.apply_next_move(l_row, l_col, g_row, g_col, symbol)
+        symbol = Space.O if symbol == Space.X else Space.X
+    return moves
+
+def play_game(player_1, player_2, move_log=None, opening_moves=None):
     game = SuperTTT()
     player_1_turn = True
     move_number = 1
+
+    def log_move(agent_name, move, value, nodes, move_time, opening):
+        if move_log is not None:
+            move_log.append({
+                "move_number": move_number,
+                "player": symbol.name,
+                "agent": agent_name,
+                "move": move,
+                "value": value,
+                "nodes_explored": nodes,
+                "time_seconds": move_time,
+                "opening": opening,
+            })
+
+    for g_row, g_col, l_row, l_col in (opening_moves or []):
+        symbol = Space.X if player_1_turn else Space.O
+        log_move("Opening", (g_row, g_col, l_row, l_col), None, 0, 0.0, True)
+        game = game.apply_next_move(l_row, l_col, g_row, g_col, symbol)
+        player_1_turn = not player_1_turn
+        move_number += 1
+
     while game.can_still_play:
             current_player = player_1 if player_1_turn else player_2
             symbol = Space.X if player_1_turn else Space.O
@@ -38,16 +69,8 @@ def play_game(player_1, player_2, move_log=None):
             g_row, g_col, l_row, l_col = current_player.get_move(game, symbol)
             move_time = time.perf_counter() - start_time
 
-            if move_log is not None:
-                move_log.append({
-                    "move_number": move_number,
-                    "player": symbol.name,
-                    "agent": type(current_player).__name__,
-                    "move": (g_row, g_col, l_row, l_col),
-                    "value": current_player.last_move_value,
-                    "nodes_explored": current_player.last_nodes_explored,
-                    "time_seconds": move_time,
-                })
+            log_move(type(current_player).__name__, (g_row, g_col, l_row, l_col), current_player.last_move_value,
+                     current_player.last_nodes_explored, move_time, False)
 
             game = game.apply_next_move(l_row, l_col, g_row, g_col, symbol)
             player_1_turn = not player_1_turn
