@@ -1,17 +1,11 @@
 from space import Space
 from superttt import SuperTTT
-from agents.agent import Agent
+from agents.depth_limited_agent import DepthLimitedAgent
 import super_alphabeta
 
 # Alpha-beta search that explores the most promising moves first, ordered by the proposal's h(n)
 # Same search as AlphaBetaAgent apart from the ordering (H9).
-class MoveOrderingAgent(Agent):
-    # depth -> number of moves to look ahead before evaluation function
-    def __init__(self, depth=super_alphabeta.DEFAULT_MAX_DEPTH):
-        if depth < 1:
-            raise ValueError("depth must be at least 1")
-        self.depth = depth
-
+class MoveOrderingAgent(DepthLimitedAgent):
     def get_move(self, state:SuperTTT, symbol:Space):
         move, value, nodes = super_alphabeta.ALPHA_BETA_DECISION(state, symbol, self.depth, order_moves=True)
         self.last_move_value = value

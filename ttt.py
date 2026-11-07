@@ -1,14 +1,14 @@
 from space import Space
 import copy
 
-""" A class modelling a state of a game of standardtic tac toe. Contains methods that describe information about
+""" A class modelling a state of a game of standard tic tac toe. Contains methods that describe information about
 the state of the game.
 TTT.board -> The 3x3 2D list of spaces, which can be Space.BLANK, Space.X, or Space.O (Space Enum)
 TTT.winner -> The winner of the state (Space.X or Space.O) or None if there is no winner
 TTT.last_move -> Which player (Space.X or Space.O) moved last
-TTT.can_still_play -> True if the no winner has been declared and the board is not full. Calculated after every move."""
+TTT.can_still_play -> True if no winner has been declared and the board is not full. Calculated after every move."""
 class TTT:
-  board = []
+  board: list # set per instance in __init__ (a shared class-level list could leak between boards)
   winner = None
   last_move = None
   can_still_play = True
@@ -38,7 +38,7 @@ class TTT:
     for i in range(3):
       if self.board[0][i] == self.board[1][i] and self.board[1][i] == self.board[2][i] and  self.board[0][i] != Space.BLANK:
         return True, self.board[0][i]
-    # Check Diaganols
+    # Check Diagonals
     if self.board[0][0] == self.board[1][1] and self.board[1][1] == self.board[2][2] and  self.board[0][0] != Space.BLANK:
       return True, self.board[0][0]
     if self.board[0][2] == self.board[1][1] and self.board[1][1] == self.board[2][0] and  self.board[1][1] != Space.BLANK:
@@ -48,26 +48,26 @@ class TTT:
   """Creates a copy of the current state and applies a move given row and col indices. Returns this mutated copy (of type TTT). 
   If asked to make an illegal move (overwriting a nonblank position), it returns the original state object with no changes."""
   def apply_next_move(self, row, col, symbol=Space.BLANK):
-      if symbol == Space.BLANK:
-        symbol_to_play = Space.X if (self.last_move!=Space.X) else Space.O
-      else:
-        symbol_to_play = symbol
-      successor = copy.deepcopy(self)
-      # Check for overwriting a nonblank space
-      if successor.board[row][col] != Space.BLANK:
-        print("You can't play here, nonbank space")
-        return self
-      if successor.can_still_play:
-        successor.board[row][col] = symbol_to_play
-        successor.last_move = symbol_to_play
-        if successor.__check_if_full():
-          successor.can_still_play = False
-        over, winner = successor.__check_if_won()
-        if over:
-          successor.can_still_play = False
-          successor.winner = winner
-        
-      return successor
+    if symbol == Space.BLANK:
+      symbol_to_play = Space.X if (self.last_move != Space.X) else Space.O
+    else:
+      symbol_to_play = symbol
+    successor = copy.deepcopy(self)
+    # Check for overwriting a nonblank space
+    if successor.board[row][col] != Space.BLANK:
+      print("You can't play here, nonblank space")
+      return self
+    if successor.can_still_play:
+      successor.board[row][col] = symbol_to_play
+      successor.last_move = symbol_to_play
+      if successor.__check_if_full():
+        successor.can_still_play = False
+      over, winner = successor.__check_if_won()
+      if over:
+        successor.can_still_play = False
+        successor.winner = winner
+
+    return successor
 
   """Returns a list of tuples. Each tuple is (int, int) corresponding to the row, col of a blank space"""
   def all_legal_moves(self):

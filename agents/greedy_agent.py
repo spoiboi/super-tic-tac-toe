@@ -9,10 +9,9 @@ from agents.agent import Agent
 # Makes decision using simple minimax. Maybe replace with something more performant?
 class GreedyAgent(Agent):
     def get_move(self, state:SuperTTT, symbol:Space):
-        g_row, g_col = 0, 0
         if state.next_local_game is None:
             # random game if given a choice
-            while(True):
+            while True:
                 g_row = random.randint(0,2)
                 g_col = random.randint(0,2)
                 if state.board[g_row][g_col].can_still_play:

@@ -8,14 +8,17 @@ from agents.minimax_agent import MinimaxAgent
 from agents.alpha_beta_agent import AlphaBetaAgent
 from agents.move_ordering_agent import MoveOrderingAgent
 
+# Agent number -> agent class. Used by the menu below and by test_runs.py
+AGENT_TYPES = {1: RandomAgent, 2: GreedyAgent, 3: MinimaxAgent, 4: AlphaBetaAgent, 5: MoveOrderingAgent}
+
 def print_board(game):
     char_map = {Space.BLANK: ".", Space.X: "X", Space.O: "O"}
-    
+
     for gr in range(3):
         for r in range(3):
             curr_arr = []
             for gc in range(3):
-                for c in range(3): 
+                for c in range(3):
                     curr_arr.append(char_map[game.board[gr][gc].board[r][c]])
                 if gc < 2:
                     curr_arr.append('|')
@@ -35,7 +38,7 @@ def random_opening(num_moves):
         symbol = Space.O if symbol == Space.X else Space.X
     return moves
 
-def play_game(player_1, player_2, move_log=None, opening_moves=None):
+def play_game(player_1, player_2, move_log=None, opening_moves=None, verbose=False):
     game = SuperTTT()
     player_1_turn = True
     move_number = 1
@@ -61,32 +64,37 @@ def play_game(player_1, player_2, move_log=None, opening_moves=None):
         move_number += 1
 
     while game.can_still_play:
-            current_player = player_1 if player_1_turn else player_2
-            symbol = Space.X if player_1_turn else Space.O
+        current_player = player_1 if player_1_turn else player_2
+        symbol = Space.X if player_1_turn else Space.O
 
-            start_time = time.perf_counter()
-            g_row, g_col, l_row, l_col = current_player.get_move(game, symbol)
-            move_time = time.perf_counter() - start_time
+        start_time = time.perf_counter()
+        g_row, g_col, l_row, l_col = current_player.get_move(game, symbol)
+        move_time = time.perf_counter() - start_time
 
-            log_move(type(current_player).__name__, (g_row, g_col, l_row, l_col), current_player.last_move_value,
-                     current_player.last_nodes_explored, move_time, False)
+        log_move(type(current_player).__name__, (g_row, g_col, l_row, l_col), current_player.last_move_value,
+                 current_player.last_nodes_explored, move_time, False)
 
-            game = game.apply_next_move(l_row, l_col, g_row, g_col, symbol)
-            player_1_turn = not player_1_turn
-            move_number += 1
-        
-    print_board(game)
+        game = game.apply_next_move(l_row, l_col, g_row, g_col, symbol)
+        player_1_turn = not player_1_turn
+        move_number += 1
+
     winner = 1 if game.winner == Space.X else 2 if game.winner == Space.O else 0
-    print(f"Winner: p{winner}" if winner != 0 else "Winner: Tie")
+    if verbose:
+        print_board(game)
+        print(f"Winner: p{winner}" if winner != 0 else "Winner: Tie")
     return winner
 
-if __name__ == "__main__":
-    game = SuperTTT()
-    AGENT_MAP = {"1": RandomAgent, "2": GreedyAgent, "3": MinimaxAgent, "4": AlphaBetaAgent, "5": MoveOrderingAgent}
-    print("Agent Types, Type Number associated with Agent: 1 - Random Agent 2 - Greedy Agent 3 - Minimax Agent 4 - Alpha-Beta Agent 5 - Move Ordering Agent")
-    p1_agent_type = input("Choose Player 1 Agent: ")
-    player_1 = AGENT_MAP.get(p1_agent_type)()
-    p2_agent_type = input("Choose Player 2 Agent: ")
-    player_2 = AGENT_MAP.get(p2_agent_type)()
+"""Asks for an agent number until a valid one is entered, then returns a new agent of that type"""
+def choose_agent(prompt):
+    while True:
+        choice = input(prompt).strip()
+        if choice.isdigit() and int(choice) in AGENT_TYPES:
+            return AGENT_TYPES[int(choice)]()
+        print(f"Please enter a number from 1 to {len(AGENT_TYPES)}")
 
-    play_game(player_1, player_2)
+if __name__ == "__main__":
+    print("Agent Types, Type Number associated with Agent: 1 - Random Agent 2 - Greedy Agent 3 - Minimax Agent 4 - Alpha-Beta Agent 5 - Move Ordering Agent")
+    player_1 = choose_agent("Choose Player 1 Agent: ")
+    player_2 = choose_agent("Choose Player 2 Agent: ")
+
+    play_game(player_1, player_2, verbose=True)
