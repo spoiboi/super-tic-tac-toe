@@ -46,7 +46,6 @@ class SuperTTT():
                     return False
         return True
 
-
     """ This is a bit tricky. 
     l_row & l_col -> local game row & col
     g_row & g_col -> global (big grid) row & col. Optional to allow the player to not type them
@@ -111,4 +110,3 @@ class SuperTTT():
         g_row, g_col = self.next_local_game
         current_board = self.board[g_row][g_col]
         return [(g_row, g_col, move[0], move[1]) for move in current_board.all_legal_moves()]
-  

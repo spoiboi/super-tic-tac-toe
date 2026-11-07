@@ -4,7 +4,7 @@ from agents.agent import Agent
 import super_alphabeta
 
 # Alpha-beta search that explores the most promising moves first, ordered by the proposal's h(n)
-# (see super_alphabeta.move_ordering_heuristic). Same search as AlphaBetaAgent apart from the ordering (H9).
+# Same search as AlphaBetaAgent apart from the ordering (H9).
 class MoveOrderingAgent(Agent):
     # depth -> number of moves to look ahead before evaluation function
     def __init__(self, depth=super_alphabeta.DEFAULT_MAX_DEPTH):

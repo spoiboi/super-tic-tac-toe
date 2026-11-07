@@ -1,7 +1,6 @@
 from space import Space
 from superttt import SuperTTT
 from agents.agent import Agent
-import random
 import super_minimax
 
 class MinimaxAgent(Agent):

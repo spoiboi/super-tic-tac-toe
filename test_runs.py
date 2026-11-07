@@ -11,9 +11,7 @@ from agents.alpha_beta_agent import AlphaBetaAgent
 from agents.move_ordering_agent import MoveOrderingAgent
 from pathlib import Path
 
-
 def count_wins(preface, p1wins, p2wins, p1depth, p2depth, draws, order, title, final: bool = False):
-
   winner = ""
   if p1wins > p2wins:
      winner = preface[0]
@@ -32,7 +30,6 @@ def count_wins(preface, p1wins, p2wins, p1depth, p2depth, draws, order, title, f
     g.write("Agent 2 wins: " + str(p2wins) + "\n")
     g.write("Ties: " + str(draws) + "\n\n")
 
-
 """Each agent's stats across all games: depth, average and total nodes explored,
 average and total time per move. Also writes the average game length (used for H8 and H9)"""
 def write_search_stats(preface, depths, total_nodes, total_time, total_moves, total_game_moves, game_count, opening_length, title):
@@ -50,7 +47,6 @@ def write_search_stats(preface, depths, total_nodes, total_time, total_moves, to
     avg_game_length = total_game_moves / game_count if game_count > 0 else 0 # includes opening moves
     g.write(f"Avg game length: {avg_game_length:.1f} moves\n\n")
 
-
 MOVE_CSV_FIELDS = ["run_id", "game_id", "trial", "move_number", "player", "agent", "agent_slot", "opening",
                    "g_row", "g_col", "l_row", "l_col", "value", "nodes_explored", "time_seconds"]
 GAME_CSV_FIELDS = ["run_id", "game_id", "trial", "agent1", "agent2", "agent1_depth", "agent2_depth",
@@ -65,7 +61,6 @@ def write_csv(rows, fieldnames, file_name):
     if is_new_file:
       writer.writeheader()
     writer.writerows(rows)
-
 
 def one_run(agent1, agent2, run_inputs, round, order, opening_moves):
   p1wins = 0
@@ -94,8 +89,6 @@ def one_run(agent1, agent2, run_inputs, round, order, opening_moves):
       rounddraws += 1
   return p1wins, p2wins, rounddraws, move_log, winner
 
-
-
 def game_run(job):
   agent1, agent2, test_inputs, trial, order, opening_moves = job
   p1wins = 0
@@ -105,7 +98,6 @@ def game_run(job):
   p1wins, p2wins, draws, move_log, winner = one_run(agent1, agent2, run_inputs, trial, order, opening_moves)
 
   return order, p1wins, p2wins, draws, move_log, winner
-
 
 def run_test(agent1, agent2, trial_count, opening_length=2):
   round1p1wins = 0
@@ -205,7 +197,6 @@ def run_test(agent1, agent2, trial_count, opening_length=2):
   write_csv(game_rows, GAME_CSV_FIELDS, f"{round_name}Games.csv")
   write_csv(move_rows, MOVE_CSV_FIELDS, f"{round_name}Moves.csv")
 
-
 """To run, state the first agent the second agent, and the number of trials to run.
 Optional 4th argument: number of random opening moves per game (default 2, the first move of both symbols; 0 for none)"""
 if __name__ == "__main__":
@@ -219,12 +210,6 @@ if __name__ == "__main__":
   trial_count = round(int(sys.argv[3])/2)
   opening_length = int(sys.argv[4]) if len(sys.argv) > 4 else 2
   run_test(agent1, agent2, trial_count, opening_length)
-
-  # random and greedy
-  # run_test(1, 2, 25)
-
-  # random and minimax
-  # run_test(1, 3, 25)
 
   end_time = time.perf_counter()
   print(f"Total time: {round(end_time - start_time, 1)} seconds")

@@ -1,8 +1,6 @@
 from ttt import TTT
 from space import Space
 
-
-
 # Tic Tac Toe by default has no real utility calculation.
 def winner_to_utility(space):
   if space == Space.X:
@@ -12,12 +10,9 @@ def winner_to_utility(space):
   else: 
     return 0
 
-
-
 # Number of game states from the current search
 # Reset at the start of each MINIMAX_DECISION()
 nodes_explored = 0
-
 
 """Returns (move, value, nodes_explored)"""
 def MINIMAX_DECISION(game: TTT, player = Space.X):
@@ -26,13 +21,11 @@ def MINIMAX_DECISION(game: TTT, player = Space.X):
   value, move = MAX_VALUE(game, True) if player==Space.X else MIN_VALUE(game, True)
   return move, value, nodes_explored
 
-# WTF is doReturnAction? Optionally pass it to allow MAX_VALUE to return max value AND the specific move you should make. 
-# It's optional because on recursive calls, we don't care about the action. 
-# It's only on MAX_VALUE() because we will only ever call MINIMAX_DECISION() to make a decision for the max player 
 def MAX_VALUE(game: TTT, doReturnAction=False):
   global nodes_explored
   if not game.can_still_play:
     return winner_to_utility(game.winner)
+
   value = -9999
   possible_moves=game.all_legal_moves()
   move_to_return = None
@@ -49,7 +42,6 @@ def MAX_VALUE(game: TTT, doReturnAction=False):
   if doReturnAction:
     return value, move_to_return
   return value
-
 
 def MIN_VALUE(game: TTT, doReturnAction=False):
   global nodes_explored
@@ -72,7 +64,6 @@ def MIN_VALUE(game: TTT, doReturnAction=False):
     return value, move_to_return
   return value
 
-
 if __name__ == "__main__":
   sample_game=TTT()
   # Stack these to make an arbitrary board state!
@@ -80,4 +71,3 @@ if __name__ == "__main__":
   sample_game = sample_game.apply_next_move(1,0)
   move, value, nodes = MINIMAX_DECISION(sample_game)
   print(f'Ideal Next Move for X: {move} Utility: {value} Nodes Explored: {nodes}')
-

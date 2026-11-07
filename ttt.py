@@ -1,4 +1,3 @@
-from enum import Enum
 from space import Space
 import copy
 
@@ -8,7 +7,7 @@ TTT.board -> The 3x3 2D list of spaces, which can be Space.BLANK, Space.X, or Sp
 TTT.winner -> The winner of the state (Space.X or Space.O) or None if there is no winner
 TTT.last_move -> Which player (Space.X or Space.O) moved last
 TTT.can_still_play -> True if the no winner has been declared and the board is not full. Calculated after every move."""
-class TTT():
+class TTT:
   board = []
   winner = None
   last_move = None
@@ -20,7 +19,6 @@ class TTT():
     self.winner = None
     self.last_move = None
     self.can_still_play = True
-
     
   """Helper Method. Returns True if none of the nine slots are blank, and False if at least one is blank"""
   def __check_if_full(self) -> bool:
@@ -79,11 +77,3 @@ class TTT():
         if space == Space.BLANK:
           moves.append((r_index, c_index))
     return moves
-
-
-    
-
-
-    
-
-

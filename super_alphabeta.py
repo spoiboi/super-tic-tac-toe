@@ -5,7 +5,6 @@ from super_minimax import winner_to_utility, heuristic_evaluation, DEFAULT_MAX_D
 
 nodes_explored = 0
 
-
 """Returns (move, value, nodes_explored) for the player"""
 def ALPHA_BETA_DECISION(game: SuperTTT, player=Space.X, max_depth=DEFAULT_MAX_DEPTH, order_moves=False):
   global nodes_explored
@@ -18,7 +17,6 @@ def ALPHA_BETA_DECISION(game: SuperTTT, player=Space.X, max_depth=DEFAULT_MAX_DE
   else:
     value, move = MIN_VALUE(game, alpha, beta, True, max_depth, order_moves)
   return move, value, nodes_explored
-
 
 def MAX_VALUE(game: SuperTTT, alpha, beta, doReturnAction=False, max_depth=DEFAULT_MAX_DEPTH, order_moves=False):
   global nodes_explored
@@ -51,7 +49,6 @@ def MAX_VALUE(game: SuperTTT, alpha, beta, doReturnAction=False, max_depth=DEFAU
     return value, move_to_return
   return value
 
-
 def MIN_VALUE(game: SuperTTT, alpha, beta, doReturnAction=False, max_depth=DEFAULT_MAX_DEPTH, order_moves=False):
   global nodes_explored
   if not game.can_still_play:
@@ -82,7 +79,6 @@ def MIN_VALUE(game: SuperTTT, alpha, beta, doReturnAction=False, max_depth=DEFAU
   if doReturnAction:
     return value, move_to_return
   return value
-
 
 """Move ordering heuristic h(n) from the proposal (2.2) - Lower = more promising"""
 def move_ordering_heuristic(game: SuperTTT, move, symbol):

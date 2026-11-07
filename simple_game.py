@@ -22,7 +22,6 @@ def print_board(game):
             print(' '.join(curr_arr))
         if gr < 2:
             print("-" * 21)
-      
 
 """Returns a list of random legal moves played from an empty board (alternating X and O)"""
 def random_opening(num_moves):
@@ -80,8 +79,6 @@ def play_game(player_1, player_2, move_log=None, opening_moves=None):
     winner = 1 if game.winner == Space.X else 2 if game.winner == Space.O else 0
     print(f"Winner: p{winner}" if winner != 0 else "Winner: Tie")
     return winner
-
-
 
 if __name__ == "__main__":
     game = SuperTTT()
