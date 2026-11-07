@@ -6,6 +6,7 @@ from agents.random_agent import RandomAgent
 from agents.greedy_agent import GreedyAgent
 from agents.minimax_agent import MinimaxAgent
 from agents.alpha_beta_agent import AlphaBetaAgent
+from agents.move_ordering_agent import MoveOrderingAgent
 from pathlib import Path
 
 
@@ -101,8 +102,8 @@ def run_test(agent1, agent2, trial_count):
   total2wins = 0
   totaldraws = 0
 
-  AGENT_MAP = {1: "RandomAgent", 2: "GreedyAgent", 3: "MinimaxAgent", 4: "AlphaBetaAgent"}
-  AGENT__TYPE_MAP = {1: RandomAgent, 2: GreedyAgent, 3: MinimaxAgent, 4: AlphaBetaAgent}
+  AGENT_MAP = {1: "RandomAgent", 2: "GreedyAgent", 3: "MinimaxAgent", 4: "AlphaBetaAgent", 5: "MoveOrderingAgent"}
+  AGENT__TYPE_MAP = {1: RandomAgent, 2: GreedyAgent, 3: MinimaxAgent, 4: AlphaBetaAgent, 5: MoveOrderingAgent}
 
   the_agent1 = AGENT__TYPE_MAP[agent1]()
   the_agent2 = AGENT__TYPE_MAP[agent2]()
@@ -156,7 +157,7 @@ def run_test(agent1, agent2, trial_count):
 if __name__ == "__main__":
   Path("runs").mkdir(parents=True, exist_ok=True)
   start_time = time.perf_counter()
-  # random is 1, greedy is 2, minimax is 3, alpha-beta is 4
+  # random is 1, greedy is 2, minimax is 3, alpha-beta is 4, move ordering is 5
   # the code tests both agents going first
 
   agent1 = int(sys.argv[1])
