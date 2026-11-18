@@ -26,7 +26,7 @@ def print_board(game):
         if gr < 2:
             print("-" * 21)
 
-"""Returns a list of random legal moves played from an empty board (alternating X and O)"""
+# Want random openings for the first few moves of the game, so that the agents don't always play the same game
 def random_opening(num_moves):
     game = SuperTTT()
     moves = []
@@ -84,7 +84,6 @@ def play_game(player_1, player_2, move_log=None, opening_moves=None, verbose=Fal
         print(f"Winner: p{winner}" if winner != 0 else "Winner: Tie")
     return winner
 
-"""Asks for an agent number until a valid one is entered, then returns a new agent of that type"""
 def choose_agent(prompt):
     while True:
         choice = input(prompt).strip()

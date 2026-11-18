@@ -62,7 +62,7 @@ def write_search_stats(agent_names, depths, total_nodes, total_time, total_moves
     g.write(f"Avg game length: {avg_game_length:.1f} moves\n\n")
 
 
-"""Appends rows (list of dicts) to a CSV file in runs/, writing the header first if the file is new"""
+# Appends rows (list of dicts) to a CSV file in runs/, writing the header first if the file is new
 def write_csv(rows, fieldnames, file_name):
   path = RUNS_DIR / file_name
   is_new_file = not path.exists()
@@ -156,7 +156,7 @@ def run_test(agent1, agent2, trial_count, opening_length=2, depth=super_minimax.
   write_csv(move_rows, MOVE_CSV_FIELDS, f"{title}Moves.csv")
 
 
-"""Reads and checks the command line arguments. Returns (agent1, agent2, games, opening_length, depth)"""
+# Reads and checks the command line arguments. Returns (agent1, agent2, games, opening_length, depth)
 def parse_args(args):
   if len(args) < 3 or len(args) > 5:
     raise ValueError("expected 3 to 5 arguments")

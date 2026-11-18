@@ -35,7 +35,7 @@ class SuperTTT:
             return True, self.board[1][1].winner
         return False, None
 
-    """Helper Method. Returns True if every local game is finished (won or full), and False otherwise"""
+    # Helper Method. Returns True if every local game is finished (won or full), and False otherwise
     def __check_if_full(self) -> bool:
         for row in self.board:
             for local_game in row:
@@ -43,7 +43,7 @@ class SuperTTT:
                     return False
         return True
 
-    """ This is a bit tricky. 
+    """
     l_row & l_col -> local game row & col
     g_row & g_col -> global (big grid) row & col. Optional to allow the player to not type them
     in the case that the next local game is decided for them (which is most of the time)

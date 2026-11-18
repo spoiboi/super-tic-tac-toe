@@ -6,7 +6,7 @@ from agents.agent import Agent
 
 # Plays the best move it can in its assigned local game, no other reasoning
 # Otherwise, picks random game and plays as best it can
-# Makes decision using simple minimax. Maybe replace with something more performant?
+# Makes decision using simple minimax.
 class GreedyAgent(Agent):
     def get_move(self, state:SuperTTT, symbol:Space):
         if state.next_local_game is None:
