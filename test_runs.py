@@ -58,11 +58,10 @@ def write_search_stats(agent_names, depths, total_nodes, total_time, total_moves
       g.write(f"  Avg time/move: {total_time[i] / moves:.6f} s\n")
       g.write(f"  Total nodes: {total_nodes[i]}\n")
       g.write(f"  Total time: {total_time[i]:.3f} s\n")
-    avg_game_length = total_game_moves / game_count if game_count > 0 else 0 # includes opening moves
+    avg_game_length = total_game_moves / game_count if game_count > 0 else 0
     g.write(f"Avg game length: {avg_game_length:.1f} moves\n\n")
 
 
-# Appends rows (list of dicts) to a CSV file in runs/, writing the header first if the file is new
 def write_csv(rows, fieldnames, file_name):
   path = RUNS_DIR / file_name
   is_new_file = not path.exists()
@@ -88,11 +87,9 @@ one row per game to {title}Games.csv, and one row per move to {title}Moves.csv""
 def run_test(agent1, agent2, trial_count, opening_length=2, depth=super_minimax.DEFAULT_MAX_DEPTH):
   agents = [make_agent(agent1, depth), make_agent(agent2, depth)]
   agent_names = [type(agent).__name__ for agent in agents]
-  depths = [getattr(agent, "depth", None) for agent in agents] # None for agents without a depth limit
+  depths = [getattr(agent, "depth", None) for agent in agents]
   title = "VS".join(name.replace("Agent", "") for name in agent_names)
 
-  # One random opening per trial, shared by both games of the trial (each agent goes first once from the
-  # same start), so neither agent gets a luckier set of openings than the other
   openings = {trial: random_opening(opening_length) for trial in range(1, trial_count + 1)}
   games = [(trial, order) for trial in range(1, trial_count + 1) for order in range(2)]
   jobs = [(agents[0], agents[1], order, openings[trial]) for trial, order in games]
@@ -112,7 +109,6 @@ def run_test(agent1, agent2, trial_count, opening_length=2, depth=super_minimax.
   game_rows = []
   move_rows = []
 
-  # executor.map returns results in the same order as jobs, so zip pairs each result with its game
   for game_id, ((trial, order), (winner, move_log)) in enumerate(zip(games, results), start=1):
     x_index, o_index = (0, 1) if order == 0 else (1, 0)
     total_game_moves += len(move_log)
@@ -127,12 +123,12 @@ def run_test(agent1, agent2, trial_count, opening_length=2, depth=super_minimax.
         "value": move["value"], "nodes_explored": move["nodes_explored"], "time_seconds": move["time_seconds"],
       })
       if move["opening"]:
-        continue # random opening moves aren't the agents' decisions
+        continue 
       total_nodes[agent_index] += move["nodes_explored"]
       total_time[agent_index] += move["time_seconds"]
       total_moves[agent_index] += 1
 
-    winner_index = {1: x_index, 2: o_index}.get(winner) # None for a tie
+    winner_index = {1: x_index, 2: o_index}.get(winner)
     if winner_index is None:
       draws[order] += 1
     else:
@@ -156,7 +152,6 @@ def run_test(agent1, agent2, trial_count, opening_length=2, depth=super_minimax.
   write_csv(move_rows, MOVE_CSV_FIELDS, f"{title}Moves.csv")
 
 
-# Reads and checks the command line arguments. Returns (agent1, agent2, games, opening_length, depth)
 def parse_args(args):
   if len(args) < 3 or len(args) > 5:
     raise ValueError("expected 3 to 5 arguments")
