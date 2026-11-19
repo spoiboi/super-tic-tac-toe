@@ -1,26 +1,18 @@
 from space import Space
 import copy
 
-""" A class modelling a state of a game of standard tic tac toe. Contains methods that describe information about
-the state of the game.
-TTT.board -> The 3x3 2D list of spaces, which can be Space.BLANK, Space.X, or Space.O (Space Enum)
-TTT.winner -> The winner of the state (Space.X or Space.O) or None if there is no winner
-TTT.last_move -> Which player (Space.X or Space.O) moved last
-TTT.can_still_play -> True if no winner has been declared and the board is not full. Calculated after every move."""
 class TTT:
-  board: list # set per instance in __init__ (a shared class-level list could leak between boards)
+  board: list 
   winner = None
   last_move = None
   can_still_play = True
   
-  """Constructor takes no arguments and is initialized with 9 blank spaces"""
   def __init__(self):
     self.board=[[Space.BLANK,Space.BLANK,Space.BLANK],[Space.BLANK,Space.BLANK,Space.BLANK],[Space.BLANK,Space.BLANK,Space.BLANK]]
     self.winner = None
     self.last_move = None
     self.can_still_play = True
     
-  """Helper Method. Returns True if none of the nine slots are blank, and False if at least one is blank"""
   def __check_if_full(self) -> bool:
     for row in self.board:
       for i in row:
@@ -28,25 +20,23 @@ class TTT:
           return False
     return True
 
-  """Helper Method. Checks if the game is won and returns the symbol of the winning player secondarily"""
   def __check_if_won(self):
-    # Check 3-in-a-row
     for row in self.board:
       if row[0] == row[1] and row[1]==row[2] and row[1] != Space.BLANK:
         return True, row[0]
-    # Check 3-in-a-col
+
     for i in range(3):
       if self.board[0][i] == self.board[1][i] and self.board[1][i] == self.board[2][i] and  self.board[0][i] != Space.BLANK:
         return True, self.board[0][i]
-    # Check Diagonals
+
     if self.board[0][0] == self.board[1][1] and self.board[1][1] == self.board[2][2] and  self.board[0][0] != Space.BLANK:
       return True, self.board[0][0]
+      
     if self.board[0][2] == self.board[1][1] and self.board[1][1] == self.board[2][0] and  self.board[1][1] != Space.BLANK:
       return True, self.board[1][1]
+      
     return False, None
 
-  """Creates a copy of the current state and applies a move given row and col indices. Returns this mutated copy (of type TTT). 
-  If asked to make an illegal move (overwriting a nonblank position), it returns the original state object with no changes."""
   def apply_next_move(self, row, col, symbol=Space.BLANK):
     if symbol == Space.BLANK:
       symbol_to_play = Space.X if (self.last_move != Space.X) else Space.O
