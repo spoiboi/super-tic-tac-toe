@@ -2,8 +2,6 @@ from ttt import TTT
 from space import Space
 import copy
 
-# Recall this class models a specific state! That means we do not mutate the state when a move is taken.
-# We instead create a new state (a duplicate with a small change)
 class SuperTTT:
     board : list
     winner = None
@@ -20,22 +18,22 @@ class SuperTTT:
         self.empty_spaces = {(g_row, g_col, l_row, l_col) for g_row in range(3) for g_col in range(3) for l_row in range(3) for l_col in range(3)}
 
     def __check_if_won(self):
-        # Check 3 in a row
         for row in self.board:
             if row[0].winner == row[1].winner and row[1].winner == row[2].winner and row[0].winner is not None:
                 return True, row[0].winner
-        # Check 3 in a col
+                
         for i in range(3):
             if self.board[0][i].winner == self.board[1][i].winner and self.board[1][i].winner == self.board[2][i].winner and self.board[0][i].winner is not None:
                 return True, self.board[0][i].winner
-        # Check Diagonals
+                
         if self.board[0][0].winner == self.board[1][1].winner and self.board[1][1].winner == self.board[2][2].winner and self.board[0][0].winner is not None:
             return True, self.board[0][0].winner
+            
         if self.board[0][2].winner == self.board[1][1].winner and self.board[1][1].winner == self.board[2][0].winner and self.board[1][1].winner is not None:
             return True, self.board[1][1].winner
+            
         return False, None
 
-    # Helper Method. Returns True if every local game is finished (won or full), and False otherwise
     def __check_if_full(self) -> bool:
         for row in self.board:
             for local_game in row:
@@ -43,16 +41,6 @@ class SuperTTT:
                     return False
         return True
 
-    """
-    l_row & l_col -> local game row & col
-    g_row & g_col -> global (big grid) row & col. Optional to allow the player to not type them
-    in the case that the next local game is decided for them (which is most of the time)
-    symbol -> The implementation of basic TTT allows for you to not enter a symbol, because players take turns 
-    so it's obvious which symbol is next. However, some local grids will have unbalanced ratios of symbols in Super TTT. 
-    It's purely an extra element of control for debugging.
-
-    Similar to standard TTT, this returns a new and distinct SuperTTT object. Each object is a distinct state.
-    """
     def apply_next_move(self, l_row, l_col, g_row=None, g_col=None, symbol=Space.BLANK):
         if not self.can_still_play:
             print("The game is over, no more moves can be made")
