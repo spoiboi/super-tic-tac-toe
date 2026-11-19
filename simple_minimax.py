@@ -1,7 +1,6 @@
 from ttt import TTT
 from space import Space
 
-# Tic Tac Toe by default has no real utility calculation.
 def winner_to_utility(space):
   if space == Space.X:
     return 10
@@ -10,8 +9,6 @@ def winner_to_utility(space):
   else: 
     return 0
 
-# Number of game states from the current search
-# Reset at the start of each MINIMAX_DECISION()
 nodes_explored = 0
 
 def position_key(game, player):
@@ -84,7 +81,6 @@ def MIN_VALUE(game: TTT, cache, doReturnAction=False):
 
 if __name__ == "__main__":
   sample_game=TTT()
-  # Stack these to make an arbitrary board state!
   sample_game = sample_game.apply_next_move(0,0)
   sample_game = sample_game.apply_next_move(1,0)
   move, value, nodes = MINIMAX_DECISION(sample_game)
