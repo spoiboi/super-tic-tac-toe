@@ -8,7 +8,6 @@ from agents.minimax_agent import MinimaxAgent
 from agents.alpha_beta_agent import AlphaBetaAgent
 from agents.move_ordering_agent import MoveOrderingAgent
 
-# Agent number -> agent class. Used by the menu below and by test_runs.py
 AGENT_TYPES = {1: RandomAgent, 2: GreedyAgent, 3: MinimaxAgent, 4: AlphaBetaAgent, 5: MoveOrderingAgent}
 
 def print_board(game):
