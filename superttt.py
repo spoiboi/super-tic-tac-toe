@@ -1,3 +1,4 @@
+# Super TTT models a state of the game, and contains unique win rules and multiple games of TTT class.
 from ttt import TTT
 from space import Space
 import copy

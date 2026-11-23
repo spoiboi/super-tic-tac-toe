@@ -1,3 +1,4 @@
+# Finds the next best move of a state of standard tic tac toe.
 from ttt import TTT
 from space import Space
 

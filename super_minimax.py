@@ -1,3 +1,4 @@
+# Minimax for Super TTT, used by agent
 from space import Space
 from superttt import SuperTTT
 
