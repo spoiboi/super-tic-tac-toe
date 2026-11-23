@@ -1,3 +1,4 @@
+# Alpha beta pruning + Minimax on Super TTT, used by agent
 from space import Space
 from superttt import SuperTTT
 # Reuse the same utility, evaluation function, and default depth as minimax (H8)

@@ -1,3 +1,4 @@
+## Plays one game between 2 agents and prints the final result.
 import time
 import random
 from superttt import SuperTTT

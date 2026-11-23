@@ -1,3 +1,4 @@
+# Models the state of a game of TTT as a class, so many copies can be made
 from space import Space
 import copy
 
